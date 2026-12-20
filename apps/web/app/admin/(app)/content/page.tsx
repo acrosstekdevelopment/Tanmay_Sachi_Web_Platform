@@ -71,7 +71,7 @@ export default async function ContentPage() {
     <>
       <h1 className="h-xl">Organisation content</h1>
       <p className="small" style={{ marginTop: "8px" }}>
-        Loaded by the development team on the Foundation&apos;s instruction (Phase 1). Pillars, documents, metrics and unproven claims are edited from their own pages in the menu; the rest is read-only here.
+        Loaded by the development team on the Foundation&apos;s instruction (Phase 1). Pillars, documents, metrics and unproven claims are edited from their own pages in the menu. Open a team member to choose their portrait; the rest is read-only here.
       </p>
 
       <List id="pillars" title="Pillars" head={["Title", "Slug", "Status", "Hero image", "State"]} empty="No pillars loaded yet."
@@ -81,7 +81,7 @@ export default async function ContentPage() {
         })} />
 
       <List id="team" title="Team members" head={["Name", "Role", "Grievance officer", "Photo", "State"]} empty="No team members loaded yet."
-        rows={(team.data ?? []).map((m) => ({ key: m.id, cells: [m.name, bi(m.role as Bi), m.is_grievance_officer ? "Yes" : "No", media(m.photo_media_id), state(m)] }))} />
+        rows={(team.data ?? []).map((m) => ({ key: m.id, cells: [<Link key="name" href={`/admin/content/team/${m.id}`}>{m.name}</Link>, bi(m.role as Bi), m.is_grievance_officer ? "Yes" : "No", media(m.photo_media_id), state(m)] }))} />
 
       <List id="values" title="Values" head={["Title", "State"]} empty="No values loaded yet."
         rows={(values.data ?? []).map((v) => ({ key: v.id, cells: [bi(v.title as Bi), state(v)] }))} />

@@ -370,9 +370,11 @@ Saving with that tick makes it public. Check the PDF for personal details such a
 
 **Unproven claims** is the "What we haven't proven" list on the Accountability page. Write the claim and **Why not yet**, give an **Expected by** date if there is one, and tick **Show on the Accountability page**. Lower **Order** numbers come first.
 
-### All content (read-only)
+### All content
 
 This shows the organisation's content in one place, with gaps marked. Team members, values and credentials can be changed only by the development team: send them the text. The **File** column may say "None" for a document that has a PDF. Open the document to be sure.
+
+**A team member's portrait:** select their name, choose the picture under **Portrait**, and select **Save**. Upload it in [Media](#7-media-library) first. Pictures marked "(not published)" can be chosen, but visitors see one only while it is published, which needs the person's consent on record. If consent is withdrawn, the portrait leaves the site. Choose **None** to remove it. The About and Accountability pages still show a "Portrait" box in place of the picture until the site is changed to show portraits.
 
 ## 10. Questions
 
