@@ -3,7 +3,8 @@ import { Link } from "@/i18n/navigation";
 import { staticMetadata } from "@/lib/page-metadata";
 import { FallbackNotice } from "@/components/shell/fallback-notice";
 import { Led, Shot } from "@/components/ui/primitives";
-import { getCredentials, getDocuments, getOrganisation, getTeam, getUnproven, type Locale } from "@/lib/content";
+import { SlotShot } from "@/components/ui/slot-shot";
+import { getCredentials, getDocuments, getOrganisation, getSlotImages, getTeam, getUnproven, type Locale } from "@/lib/content";
 import type { Credential } from "@/lib/content/queries";
 import { formatDate } from "@/lib/format/date";
 import { hasPublishedContent } from "@/lib/i18n/content";
@@ -20,12 +21,13 @@ const pdfUrl = (path: string) => `${supabaseConfig()?.url}/storage/v1/object/pub
 export default async function AccountabilityPage({ params }: { params: Promise<{ locale: string }> }) {
   const locale = (await params).locale as Locale;
   const t = await getTranslations("AccountabilityPage");
-  const [org, creds, team, documents, unproven] = await Promise.all([
+  const [org, creds, team, documents, unproven, slots] = await Promise.all([
     getOrganisation(locale),
     getCredentials(locale),
     getTeam(locale),
     getDocuments(locale),
     getUnproven(locale),
+    getSlotImages(locale),
   ]);
   // A granted credential shows its number and date; one not held shows its note, or a dash (commitment 5).
   const held = (c: Credential) => {
@@ -160,12 +162,11 @@ export default async function AccountabilityPage({ params }: { params: Promise<{
             {team.length ? (
               team.map((m) => (
                 <div key={m.id}>
-                  {/* content-gap: photo URL needs a variant width that team_members_public does not expose */}
-                  <Shot style={{ minHeight: "150px" }}>
+                  <SlotShot image={slots[`team.photo:${m.id}`]} style={{ minHeight: "150px" }}>
                     <p>
                       {t("boardPortrait")}
                     </p>
-                  </Shot>
+                  </SlotShot>
                   <h3 className="h-sm" style={{ marginTop: "12px" }}>
                     {m.name}
                   </h3>

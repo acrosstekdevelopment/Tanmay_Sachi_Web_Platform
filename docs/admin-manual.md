@@ -374,7 +374,7 @@ Saving with that tick makes it public. Check the PDF for personal details such a
 
 This shows the organisation's content in one place, with gaps marked. Team members, values and credentials can be changed only by the development team: send them the text. The **File** column may say "None" for a document that has a PDF. Open the document to be sure.
 
-**A team member's portrait:** select their name, choose the picture under **Portrait**, and select **Save**. Upload it in [Media](#7-media-library) first. Pictures marked "(not published)" can be chosen, but visitors see one only while it is published, which needs the person's consent on record. If consent is withdrawn, the portrait leaves the site. Choose **None** to remove it. The About and Accountability pages still show a "Portrait" box in place of the picture until the site is changed to show portraits.
+**A team member's portrait:** select their name, choose the picture under **Portrait**, and select **Save**. Upload it in [Media](#7-media-library) first. Pictures marked "(not published)" can be chosen, but visitors see one only while it is published, which needs the person's consent on record. If consent is withdrawn, the portrait leaves the site. Choose **None** to remove it. It shows on the About and Accountability pages; in Hindi it also needs Hindi alt text.
 
 ## 10. Questions
 

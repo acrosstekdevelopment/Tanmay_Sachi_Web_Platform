@@ -26,7 +26,7 @@ export async function saveTeamPortrait(id: string, _prev: FormState, form: FormD
     console.error("team portrait save failed", error.code);
     return { status: "error", message: dbErrorMessage(error), values };
   }
-  revalidateTag("team");
+  revalidateTag("media"); // the portrait is read with the photo slots
   for (const locale of ["en", "hi"]) {
     revalidatePath(`/${locale}/about`);
     revalidatePath(`/${locale}/accountability`);
