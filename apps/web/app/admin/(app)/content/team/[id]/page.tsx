@@ -26,7 +26,7 @@ export default async function TeamMemberPage({ params, searchParams }: { params:
       type: "select",
       options: media,
       // The public view drops a picture that is not published; publishing needs consent on record (0002).
-      hint: "Upload it in Media first. Visitors see it only while it is published in Media, which needs the person's consent on record. Choose None to remove it.",
+      hint: "Upload it in Media first. It shows on the About and Accountability pages while it is published in Media, which needs the person's consent on record; in Hindi it also needs Hindi alt text. Choose None to remove it.",
     },
   ];
 

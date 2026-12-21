@@ -10,7 +10,7 @@ type Item = readonly [href: string, label: string, adminOnly?: boolean];
 const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<Item>]> = [
   ["Overview", [["/admin", "Dashboard"], ["/admin/analytics", "Analytics"]]],
   ["Content", [["/admin/pages", "Site pages"], ["/admin/pillars", "Pillars"], ["/admin/projects", "Projects"], ["/admin/articles", "Articles"], ["/admin/schemes", "Schemes"], ["/admin/sources", "Scheme sources"], ["/admin/curated", "Questions"], ["/admin/media", "Media"], ["/admin/seo", "Search and sharing"], ["/admin/links", "Broken links"]]],
-  ["Organisation", [["/admin/organisation", "Organisation record"], ["/admin/documents", "Documents"], ["/admin/metrics", "Metrics"], ["/admin/claims", "Unproven claims"], ["/admin/content", "All content (read-only)"]]],
+  ["Organisation", [["/admin/organisation", "Organisation record"], ["/admin/documents", "Documents"], ["/admin/metrics", "Metrics"], ["/admin/claims", "Unproven claims"], ["/admin/content", "All content"]]],
   ["Inbox", [["/admin/enquiries", "Enquiries"], ["/admin/subscribers", "Subscribers", true], ["/admin/donations", "Donations", true], ["/admin/receipts", "Receipts", true]]],
   ["Administration", [["/admin/redirects", "Redirects", true], ["/admin/users", "Users", true], ["/admin/message-templates", "Message templates", true], ["/admin/settings", "Settings", true]]],
 ];
