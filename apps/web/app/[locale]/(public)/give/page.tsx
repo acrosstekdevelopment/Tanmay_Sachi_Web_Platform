@@ -9,9 +9,8 @@ import { getCredentials, getGivingTiers, getProjectBySlug, type Locale } from "@
 import type { Credential } from "@/lib/content/queries";
 import { formatPaise } from "@/lib/format/money";
 
-// Ported verbatim from the Approved Design, page #p-give.
-// Pass 1 (BUILD_GUIDE §0): static copy from the mockup; data comes in pass 2.
-// The amount tiers come from giving_tiers_public; the picker's mockup tiers show while none is published.
+// Ported from the Approved Design, page #p-give.
+// The amount tiers come from giving_tiers_public; without any, the donor types an amount.
 // With ?project=<slug> ("Fund this project") the gift is for that project, and only its own tiers show.
 
 // Reads the address bar, so it is never cached. Must be said: no page is built ahead (app/[locale]/layout.tsx), so Next cannot find out.
@@ -54,9 +53,12 @@ export default async function GivePage({ params, searchParams }: { params: Promi
           <h1 className="h-xl" style={{ maxWidth: "15ch" }}>
             {t("title")}
           </h1>
-          <p className="lede" style={{ marginTop: "16px", maxWidth: "54ch" }}>
-            {t("lede")}
-          </p>
+          {/* It speaks of "every amount below". */}
+          {tiers.length > 0 && (
+            <p className="lede" style={{ marginTop: "16px", maxWidth: "54ch" }}>
+              {t("lede")}
+            </p>
+          )}
         </div>
       </div>
       <section>
@@ -80,18 +82,26 @@ export default async function GivePage({ params, searchParams }: { params: Promi
                 <dd>
                   {t("section8")}
                 </dd>
-                <dt>
-                  CIN
-                </dt>
-                <dd className={held(creds.cin) ? undefined : "ph"}>
-                  {held(creds.cin) || "——"}
-                </dd>
-                <dt>
-                  PAN
-                </dt>
-                <dd className={held(creds.pan) ? undefined : "ph"}>
-                  {held(creds.pan) || "——"}
-                </dd>
+                {held(creds.cin) && (
+                  <>
+                    <dt>
+                      CIN
+                    </dt>
+                    <dd>
+                      {held(creds.cin)}
+                    </dd>
+                  </>
+                )}
+                {held(creds.pan) && (
+                  <>
+                    <dt>
+                      PAN
+                    </dt>
+                    <dd>
+                      {held(creds.pan)}
+                    </dd>
+                  </>
+                )}
               </dl>
               <p className="railnote">
                 {t.rich("status80g", { b, status: held(creds["80g"]) || t("notHeld") })}

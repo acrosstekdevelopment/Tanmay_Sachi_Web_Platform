@@ -40,8 +40,8 @@ function openCheckout(c: Checkout, locale: string) {
  * Design, now saved as a donation intent through a server action. Works without
  * JavaScript: the choices travel in hidden inputs holding the mockup's defaults.
  */
-// Published tiers from the page; with none, the picker keeps its mockup tiers, or asks for an amount when the gift is for a project.
-export function GiveForm({ tiers = [], project }: { tiers?: GivingTier[]; project?: { slug: string; title: string } }) {
+// Published tiers from the page; with none, the picker asks for an amount.
+export function GiveForm({ tiers, project }: { tiers: GivingTier[]; project?: { slug: string; title: string } }) {
   const locale = useLocale();
   const t = useTranslations("Give");
   const designations = useTranslations("Designations");
@@ -121,7 +121,7 @@ export function GiveForm({ tiers = [], project }: { tiers?: GivingTier[]; projec
       <h2 className="h-sm" style={{ marginTop: "26px" }}>
         {t("howMuch")}
       </h2>
-      <AmountPicker {...(tiers.length || project ? { tiers, defaultIndex: 0 } : {})} defaultAmount={values.amount} invalid={invalid.includes("amount")} onAmount={setAmount} />
+      <AmountPicker tiers={tiers} defaultAmount={values.amount} invalid={invalid.includes("amount")} onAmount={setAmount} />
       <h2 className="h-sm" style={{ marginTop: "26px" }}>
         {t("howOften")}
       </h2>

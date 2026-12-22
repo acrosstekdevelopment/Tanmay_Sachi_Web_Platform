@@ -7,33 +7,22 @@ import { textLang } from "@/lib/i18n/content";
 
 /*
  * Give page amount tiers (`.amounts`) and the "Funds …" line (#what2).
- * Selecting an amount updates the line, as in the mockup. The tier copy is the
- * mockup's illustrative text; in pass 2 each tier derives from a project cost
- * line (`giving_tiers ← cost_breakdown`, commitment 3) and is never typed here.
+ * Selecting an amount updates the line, as in the mockup. Each tier derives from a
+ * project cost line (`giving_tiers ← cost_breakdown`, commitment 3) and is never typed here.
  * In the Give form the chosen tier's label ("₹2,500") is sent as `name`; "Other"
  * shows a field for the amount instead.
  */
 export type GivingTier = { label: string; funds: string };
 
-const MOCKUP_TIERS: GivingTier[] = [
-  { label: "₹500", funds: "training materials for one participant" },
-  { label: "₹1,000", funds: "a month of connectivity for a learning centre" },
-  { label: "₹2,500", funds: "digital skills training support for one woman" },
-  { label: "₹5,000", funds: "a week of trainer time" },
-  { label: "₹10,000", funds: "a full training batch of twelve" },
-];
-
 export function AmountPicker({
   tiers: published,
-  defaultIndex = 2,
   name = "amount",
   defaultAmount,
   invalid,
   onAmount,
 }: {
-  /** The published tiers; the mockup ones show without them. "Other" is always added last. */
-  tiers?: GivingTier[];
-  defaultIndex?: number;
+  /** The published tiers. "Other" is always added last. */
+  tiers: GivingTier[];
   name?: string;
   /** The amount sent last time, when a failed send hands it back. */
   defaultAmount?: string;
@@ -43,11 +32,11 @@ export function AmountPicker({
 }) {
   const locale = useLocale();
   const t = useTranslations("Give");
-  const tiers = [...(published ?? MOCKUP_TIERS), { label: t("other"), funds: t("otherFunds") }];
+  const tiers = [...published, { label: t("other"), funds: t("otherFunds") }];
   const otherIndex = tiers.findIndex((tier) => rupeesToPaise(tier.label) === null);
   const returned = defaultAmount ? tiers.findIndex((tier) => tier.label === defaultAmount) : -1;
   const [selected, setSelected] = useState(
-    returned >= 0 ? returned : defaultAmount && otherIndex >= 0 ? otherIndex : defaultIndex,
+    returned >= 0 ? returned : defaultAmount && otherIndex >= 0 ? otherIndex : 0,
   );
   const [other, setOther] = useState(returned < 0 ? (defaultAmount ?? "") : "");
   const current = tiers[selected];
@@ -82,7 +71,7 @@ export function AmountPicker({
       <p className="small" id="what2" style={{ marginTop: "12px" }} aria-live="polite">
         {t.rich("funds", {
           what: current?.funds ?? "",
-          b: (c) => <b className={published ? undefined : "ph"} lang={textLang(locale, current?.funds)}>{c}</b>,
+          b: (c) => <b lang={textLang(locale, current?.funds)}>{c}</b>,
         })}
         {/* cms: from project.giving_tiers */}
       </p>

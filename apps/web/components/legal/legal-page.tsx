@@ -65,7 +65,7 @@ export const legalPage = (key: LegalKey) =>
               {body ? (
                 articleBlocks(body).map((b, i) => (b.heading ? <h2 key={i} className="h-md" style={{ margin: "38px 0 12px" }}>{b.text}</h2> : <TextBlock key={i} block={b} />))
               ) : (
-                <p className="ph" lang="en">This page is awaiting the Foundation&apos;s text.</p>
+                <p lang="en">This page is awaiting the Foundation&apos;s text.</p>
               )}
               {key === "accessibility" && <ReportProblem locale={fellBack ? "en" : locale} />}
             </div>

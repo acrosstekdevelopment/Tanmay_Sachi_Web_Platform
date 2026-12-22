@@ -51,7 +51,7 @@ Many lines below use these. Make them first. They also test the admin itself.
 | Words | Meaning |
 |---|---|
 | Works on test | It is on the test site. Your check confirms it |
-| Works on test, sample content | The page works, but it shows sample text until the Foundation publishes real records |
+| Works on test, no content yet | The page works, but it leaves parts out until the Foundation publishes real records |
 | Waits for … | Built. It cannot be tried fully until the named thing arrives |
 | Live only | It is switched off on the test site on purpose |
 
@@ -71,17 +71,17 @@ Open each address after `https://test.tanmaysaachi.org`. Then change `/en` to `/
 
 | No. | What was agreed | How to check it | What you should see | State today | Result | Notes |
 |---|---|---|---|---|---|---|
-| 1b | Home | `/en`. Type a question under **Tell us what you need** and select **Find** | All the sections of the design. The box always shows the same sample answer, marked "Illustrative response". Real answers by computer are outside Phase 1 | Works on test, sample content. The sample answer does not go away by itself: the Foundation has to decide about it before launch | | |
-| 1c | Schemes index | `/en/schemes`. Publish P3 first, then try the filter buttons | P3 in the list, with its source and the date it was checked | Works on test, sample content. With no scheme published, the page shows sample schemes and sample figures such as "142 entries live" | | |
+| 1b | Home | `/en` | The sections of the design that have published content. The box **Tell us what you need** is not there: it could only show a sample answer, and real answers by computer are outside Phase 1 | Works on test, no content yet | | |
+| 1c | Schemes index | `/en/schemes`. Publish P3 first, then try the filter buttons | P3 in the list, with its source and the date it was checked | Works on test, no content yet. With no scheme published, the page says so | | |
 | 1d | Scheme detail | Select the name of P3 in the list | The summary, the amounts, the source, the licence, the checked date and the link to the official page | Works on test. This page was not in the approved design file, so its look needs the Foundation's approval | | |
-| 1e | Knowledge base | `/en/knowledge`. Publish P1 first. Choose a topic. Search for a word | P1 in the list. The search opens the results page | Works on test, sample content | | |
+| 1e | Knowledge base | `/en/knowledge`. Publish P1 first. Choose a topic. Search for a word | P1 in the list. The search opens the results page | Works on test, no content yet | | |
 | 1f | Article | Open P1. Answer **Was this useful?** | Headings, a contents list, sources and "Thank you. Feedback decides what we write next." | Works on test. **Download as PDF** opens the browser's own print window, where you choose Save as PDF | | |
-| 1g | Our work | `/en/work` | The pillars, each with its status | Works on test, sample content | | |
-| 1h | Pillar detail | `/en/work/womens-economic-independence` | What we do, what we measure, related schemes, projects | Works on test, sample content. The development team loads pillars and links schemes to them | | |
-| 1i | Projects index | `/en/projects`. Publish P2 first. Use the status buttons | P2 in the list. The buttons narrow the list | Works on test, sample content | | |
+| 1g | Our work | `/en/work` | The pillars, each with its status | Works on test, no content yet | | |
+| 1h | Pillar detail | Open a pillar from **Our work** | What we do, what we measure, related schemes, projects | Works on test, no content yet. The development team loads pillars and links schemes to them | | |
+| 1i | Projects index | `/en/projects`. Publish P2 first. Use the status buttons | P2 in the list. The buttons narrow the list | Works on test, no content yet | | |
 | 1j | Project detail | Open P2 | The facts, the budget, the giving amounts, the locked objectives | Works on test. **What we will do** has its own box in the admin. A part that staff leave empty is not shown on a published project | | |
 | 1k | Partner | `/en/partner` | The three routes, and the registrations as the Foundation holds them | Works on test. The link to the profile PDF appears once staff publish one under **Documents**, with the kind **Organisation profile** | | |
-| 1l | Accountability | `/en/accountability` | Registrations, governance, reports, policies, what we haven't proven | Works on test. Four policies open. Names, reports, claims and registration numbers wait for the Foundation's text and numbers. The CIN and the NGO Darpan ID show a dash here, while the privacy notice already prints both | | |
+| 1l | Accountability | `/en/accountability` | Registrations, governance, reports, policies, what we haven't proven | Works on test. Four policies open. Names, reports, claims and registration numbers wait for the Foundation's text and numbers. The CIN and the NGO Darpan ID are left out here, while the privacy notice already prints both | | |
 | 1m | About | `/en/about` | The Foundation's story, values and team | Works on test. The team still shows "Name" and "Role" until the Foundation's names are loaded. The founding photograph shows once it is published | | |
 | 1n | Give | `/en/give` | Amounts, how often, where it should go, the details form | Works on test. See 8a for payment | | |
 | 1o | Contact | `/en/contact` | Seven subjects, the form, the Foundation's contact details | Works on test. See 7a | | |

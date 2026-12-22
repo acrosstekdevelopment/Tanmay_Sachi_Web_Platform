@@ -5,7 +5,7 @@ import { z } from "zod";
  * The public site's reads (TDD §7.2): only *_public views, every row checked
  * with Zod, and an empty result when no database is configured. A failed read
  * throws, so the cache keeps the last good answer instead of remembering an
- * empty one, which would put the design's sample text on a published page. Each
+ * empty one, which would take published records off the site. Each
  * function takes the client so the tests can hand in a stub; ./index.ts is
  * what pages import, with the cache tags.
  *

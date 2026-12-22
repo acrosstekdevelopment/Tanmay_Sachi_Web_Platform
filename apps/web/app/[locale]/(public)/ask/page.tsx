@@ -3,7 +3,6 @@ import { Link } from "@/i18n/navigation";
 import { staticMetadata } from "@/lib/page-metadata";
 import { JsonLd } from "@/components/json-ld";
 import { faqLd } from "@/lib/json-ld";
-import { AskJumpChips } from "@/components/ask/ask-jump-chips";
 import { Button } from "@/components/ui/primitives";
 import { getCuratedQuestions, type Locale } from "@/lib/content";
 import { formatDate } from "@/lib/format/date";
@@ -19,7 +18,7 @@ const answerLine = (q: Awaited<ReturnType<typeof getCuratedQuestions>>[number], 
   ].filter(Boolean).join(" · ");
 
 // Ported from the Approved Design, page #p-search. "People near you are asking"
-// reads curated_questions_public; the mockup questions stay as the fallback.
+// reads curated_questions_public.
 
 export const generateMetadata = staticMetadata("/ask");
 
@@ -54,15 +53,14 @@ export default async function AskPage({ params }: { params: Promise<{ locale: st
               {t("find")}
             </Button>
           </form>
-          <AskJumpChips />
-          <div style={{ marginTop: "26px" }}>
-            <h2 className="h-sm">
-              {t("peopleAsking")}
-            </h2>
-            {questions.length ? (
-              // The answer line counts the published schemes and articles staff linked (GAP 18).
-              // content-gap: a question links to the scheme list or the library, not to its own answers page
-              questions.map((q, i) => {
+          {questions.length > 0 && (
+            <div style={{ marginTop: "26px" }}>
+              <h2 className="h-sm">
+                {t("peopleAsking")}
+              </h2>
+              {/* The answer line counts the published schemes and articles staff linked (GAP 18).
+                  content-gap: a question links to the scheme list or the library, not to its own answers page */}
+              {questions.map((q, i) => {
                 const line = answerLine(q, locale, t);
                 return (
                   <Link key={q.id} className="mtile" style={i === 0 ? { marginTop: "12px" } : undefined} href={q.scheme_count ? "/schemes" : "/knowledge"}>
@@ -74,53 +72,9 @@ export default async function AskPage({ params }: { params: Promise<{ locale: st
                     </div>
                   </Link>
                 );
-              })
-            ) : (
-            <>
-            <Link className="mtile" style={{ marginTop: "12px" }} href="/schemes" lang="en">
-              <span className="ic" aria-hidden="true">
-                ?
-              </span>
-              <div>
-                <h3>
-                  Can I get a loan without any property?
-                </h3>
-                <p>
-                  3 schemes · 1 guide
-                </p>
-              </div>
-            </Link>
-            {" "}
-            <Link className="mtile" href="/knowledge" lang="en">
-              <span className="ic" aria-hidden="true">
-                ?
-              </span>
-              <div>
-                <h3>
-                  How do I do Udyam registration?
-                </h3>
-                <p>
-                  Step-by-step guide · 9 min
-                </p>
-              </div>
-            </Link>
-            {" "}
-            <Link className="mtile" href="/schemes" lang="en">
-              <span className="ic" aria-hidden="true">
-                ?
-              </span>
-              <div>
-                <h3>
-                  What has changed in Stand-Up India?
-                </h3>
-                <p>
-                  Updated 28 August
-                </p>
-              </div>
-            </Link>
-            </>
-            )}
-          </div>
+              })}
+            </div>
+          )}
           <div className="escalate" style={{ marginTop: "24px" }}>
             <div style={{ flex: "1", minWidth: "200px" }}>
               <strong style={{ fontSize: "15.5px" }}>

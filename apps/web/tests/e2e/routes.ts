@@ -1,15 +1,15 @@
 // Every public page ported from the Approved Design (TDD Appendix A, rows
 // marked "Approved design"), without the locale prefix. Keep in sync when
-// pages are added.
+// pages are added. The three "test-" records come from stand-in.mjs.
 export const PAGES = [
   "/",
   "/work",
-  "/work/womens-economic-independence",
+  "/work/test-pillar",
   "/projects",
-  "/projects/featured",
+  "/projects/test-project",
   "/schemes",
   "/knowledge",
-  "/knowledge/writing-a-project-report-a-bank-will-accept",
+  "/knowledge/test-article",
   "/partner",
   "/accountability",
   "/about",
@@ -31,6 +31,9 @@ export const PAGES = [
   "/newsletter",
   "/newsletter/confirm",
 ] as const;
+
+/** The same build without a database (empty-server.mjs). */
+export const EMPTY_SITE = "http://localhost:3173";
 
 export const LOCALES = ["en", "hi"] as const;
 

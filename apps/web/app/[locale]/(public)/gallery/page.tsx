@@ -5,17 +5,11 @@ import { SlotShot } from "@/components/ui/slot-shot";
 import { getGallery, type Locale } from "@/lib/content";
 
 // Photo gallery: published images with consent on file (media_gallery_public, 0026).
-// Design approval pending: house classes only; the empty state uses the mockup's
-// art-direction placeholders, as every other photo slot does.
+// Design approval pending: house classes only.
 
 export const generateMetadata = staticMetadata("/gallery");
 
 const GRID = { display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: "18px" } as const;
-const PLACEHOLDERS = [
-  "A training session in progress, shot from the side of the room, faces turned to the trainer.",
-  "Hands sorting documents for a scheme application, natural light.",
-  "A woman outside her own shop, mid-conversation, not posed.",
-];
 
 export default async function GalleryPage({ params }: { params: Promise<{ locale: string }> }) {
   const locale = (await params).locale as Locale;
@@ -36,26 +30,21 @@ export default async function GalleryPage({ params }: { params: Promise<{ locale
       </div>
       <section className="tight">
         <div className="wrap">
-          <div style={GRID}>
-            {images.length
-              ? images.map((img) => (
-                  <div key={img.id}>
-                    <SlotShot image={img} style={{ minHeight: "0" }} />
-                    {img.caption && (
-                      <p className="small" style={{ marginTop: "8px" }}>
-                        {img.caption}
-                      </p>
-                    )}
-                  </div>
-                ))
-              : PLACEHOLDERS.map((note) => (
-                  <SlotShot key={note}>
-                    <p lang="en">{note}</p>
-                  </SlotShot>
-                ))}
-          </div>
-          {!images.length && (
-            <p className="small" style={{ marginTop: "18px" }}>
+          {images.length ? (
+            <div style={GRID}>
+              {images.map((img) => (
+                <div key={img.id}>
+                  <SlotShot image={img} style={{ minHeight: "0" }} />
+                  {img.caption && (
+                    <p className="small" style={{ marginTop: "8px" }}>
+                      {img.caption}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="small">
               {t("empty")}
             </p>
           )}

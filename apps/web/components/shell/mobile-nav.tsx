@@ -10,7 +10,7 @@ import { LangSwitch } from "./lang-switch";
 // `.mhead` (mobile top bar, search, chip strip) and `.drawer` (menu), below 1000px.
 // Behaviour from the mockup script: burger opens; Close, scrim tap and link
 // tap close. The search form opens the results; empty, it goes to the Ask page.
-export function MobileNav() {
+export function MobileNav({ womensPillar }: { womensPillar: boolean }) {
   const [open, setOpen] = useState(false);
   const burger = useRef<HTMLButtonElement>(null);
   const drawer = useRef<HTMLDivElement>(null);
@@ -106,7 +106,7 @@ export function MobileNav() {
           </Button>
           <h2>{t("drawer.ourWork")}</h2>
           <Link href="/work">{t("drawer.allPillars")}</Link>{" "}
-          <Link href="/work/womens-economic-independence">{t("drawer.womensIndependence")}</Link>{" "}
+          {womensPillar && <Link href="/work/womens-economic-independence">{t("drawer.womensIndependence")}</Link>}{" "}
           <Link href="/projects">{t("drawer.projects")}</Link>
           <h2>{t("drawer.findHelp")}</h2>
           <Link href="/schemes">{t("drawer.schemes")}</Link>{" "}

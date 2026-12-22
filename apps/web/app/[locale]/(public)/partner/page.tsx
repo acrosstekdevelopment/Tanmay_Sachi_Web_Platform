@@ -8,8 +8,7 @@ import type { Credential } from "@/lib/content/queries";
 import { hasPublishedContent, textLang } from "@/lib/i18n/content";
 import { documentUrl } from "@/lib/supabase/public";
 
-// Ported verbatim from the Approved Design, page #p-partner.
-// Published content replaces the mockup copy; the mockup copy stays wherever nothing is published.
+// Ported from the Approved Design, page #p-partner. Only what is recorded or published shows.
 
 export const generateMetadata = staticMetadata("/partner");
 
@@ -18,13 +17,26 @@ export default async function PartnerPage({ params }: { params: Promise<{ locale
   const t = await getTranslations("PartnerPage");
   const [org, creds, [districts], documents] = await Promise.all([getOrganisation(locale), getCredentials(locale), getMetrics(locale, ["districts"]), getDocuments(locale)]);
   const profile = documents.find((d) => d.kind === "organisation_profile");
-  // A granted credential shows its number; one not held shows its note, or a dash (commitment 5).
+  // A granted credential shows its number; one not held shows its note, if it has one (commitment 5).
   const held = (c: Credential) => (c.is_granted ? c.value ?? t("granted") : c.public_note);
   const contact = org?.contacts.find((c) => /partner/i.test(c.role)) ?? org?.contacts[0];
   const districtCount = districts?.value != null ? new Intl.NumberFormat(`${locale}-IN`).format(districts.value) : null;
   const lang = (text: string | null | undefined) => textLang(locale, text);
-  const fact = (text: string | null | undefined) => <td className={text ? undefined : "ph"} lang={lang(text)}>{text || "——"}</td>;
-  const status = (text: string | null) => <dd className={text ? "h-sm" : "h-sm ph"} lang={lang(text)} style={{ overflowWrap: "anywhere" }}>{text || "——"}</dd>;
+  type Row = [string, string | null | undefined];
+  const filled = (rows: Row[]) => rows.filter(([, text]) => text);
+  const eligibility = filled([
+    ["12A", held(creds["12ab"])],
+    ["80G", held(creds["80g"])],
+    ["CSR-1", held(creds.csr1)],
+    [t("trackRecord"), org?.track_record],
+  ]);
+  const facts = filled([
+    ["CIN", held(creds.cin)],
+    ["NGO Darpan", held(creds.ngo_darpan)],
+    [t("states"), org?.states_of_operation.join(", ")],
+    [t("districts"), districtCount],
+    [t("contact"), contact && [contact.name, contact.email].filter(Boolean).join(", ")],
+  ]);
   const fellBack = Boolean(org?.fellBack) || Object.values(creds).some((c) => c.fellBack) || Boolean(districts?.fellBack);
   return (
     <>
@@ -58,35 +70,24 @@ export default async function PartnerPage({ params }: { params: Promise<{ locale
               <p className="body" style={{ marginTop: "16px" }}>
                 {t("csrRule")}
               </p>
-              <p className="body" style={{ marginTop: "14px" }}>
-                {t("csrPosition")}
-              </p>
-              <dl className="four" style={{ gridTemplateColumns: "1fr 1fr", marginTop: "20px" }}>
-                <div>
-                  <dt className="small">
-                    12A
-                  </dt>
-                  {status(held(creds["12ab"]))}
-                </div>
-                <div>
-                  <dt className="small">
-                    80G
-                  </dt>
-                  {status(held(creds["80g"]))}
-                </div>
-                <div>
-                  <dt className="small">
-                    CSR-1
-                  </dt>
-                  {status(held(creds.csr1))}
-                </div>
-                <div>
-                  <dt className="small">
-                    {t("trackRecord")}
-                  </dt>
-                  {org ? status(org.track_record) : <dd className="h-sm ph" lang="en">year — of 3</dd>}
-                </div>
-              </dl>
+              {eligibility.length > 0 && (
+                <>
+                  <p className="body" style={{ marginTop: "14px" }}>
+                    {t("csrPosition")}
+                  </p>
+                  <dl className="four" style={{ gridTemplateColumns: "1fr 1fr", marginTop: "20px" }}>
+                    {eligibility.map(([label, text], i) => (
+                      // The last of an odd number takes both columns.
+                      <div key={label} style={i % 2 === 0 && i === eligibility.length - 1 ? { gridColumn: "1 / -1" } : undefined}>
+                        <dt className="small">
+                          {label}
+                        </dt>
+                        <dd className="h-sm" lang={lang(text)} style={{ overflowWrap: "anywhere" }}>{text}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </>
+              )}
             </div>
             <div>
               <h3 className="h-sm">
@@ -209,36 +210,14 @@ export default async function PartnerPage({ params }: { params: Promise<{ locale
                       {org?.legal_form || t("legalFallback")}
                     </td>
                   </tr>
-                  <tr>
-                    <th scope="row">
-                      CIN
-                    </th>
-                    {fact(held(creds.cin))}
-                  </tr>
-                  <tr>
-                    <th scope="row">
-                      NGO Darpan
-                    </th>
-                    {fact(held(creds.ngo_darpan))}
-                  </tr>
-                  <tr>
-                    <th scope="row">
-                      {t("states")}
-                    </th>
-                    {fact(org?.states_of_operation.join(", "))}
-                  </tr>
-                  <tr>
-                    <th scope="row">
-                      {t("districts")}
-                    </th>
-                    {fact(districtCount)}
-                  </tr>
-                  <tr>
-                    <th scope="row">
-                      {t("contact")}
-                    </th>
-                    {fact(contact && [contact.name, contact.email].filter(Boolean).join(", "))}
-                  </tr>
+                  {facts.map(([label, text]) => (
+                    <tr key={label}>
+                      <th scope="row">
+                        {label}
+                      </th>
+                      <td lang={lang(text)}>{text}</td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>

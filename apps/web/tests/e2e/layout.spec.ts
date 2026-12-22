@@ -86,26 +86,17 @@ test.describe("mobile interactions", () => {
 });
 
 test.describe("page interactions", () => {
-  test("home ask chip fills the box and shows the illustrative answer", async ({ page }) => {
-    await page.goto("/en");
-    await expect(page.locator("#answer")).toBeHidden();
-    await page.getByRole("button", { name: "CSR programmes in skilling" }).click();
-    await expect(page.locator("#askq")).toHaveValue("CSR programmes in skilling");
-    await expect(page.locator("#answer")).toBeVisible();
-    await expect(page.locator(".ansnote")).toHaveText(/Illustrative response/);
-  });
-
   test("give amount updates the Funds line", async ({ page }) => {
     await page.goto("/en/give");
-    await expect(page.locator("#what2")).toContainText("digital skills training support for one woman");
+    await expect(page.locator("#what2")).toContainText("Test material");
     await page.getByRole("button", { name: "₹10,000" }).click();
-    await expect(page.locator("#what2")).toContainText("a full training batch of twelve");
+    await expect(page.locator("#what2")).toContainText("Test batch");
     await expect(page.getByRole("button", { name: "₹10,000" })).toHaveAttribute("aria-pressed", "true");
   });
 
   test("an article's PDF link prints the article with its address, without the site around it", async ({ page }) => {
     await page.addInitScript(() => { window.print = () => document.body.setAttribute("data-printed", ""); });
-    const path = "/en/knowledge/writing-a-project-report-a-bank-will-accept";
+    const path = "/en/knowledge/test-article";
     await page.goto(path);
     await expect(page.locator(".print-only")).toBeHidden();
     await expect(async () => {
@@ -123,9 +114,18 @@ test.describe("page interactions", () => {
 
   test("filter chips are single-select", async ({ page }) => {
     await page.goto("/en/schemes");
-    const group = page.getByRole("group", { name: "Filter schemes" });
-    await group.getByRole("button", { name: "Open now" }).click();
-    await expect(group.locator('[aria-pressed="true"]')).toHaveText("Open now");
+    const group = page.getByRole("navigation", { name: "Filter schemes" });
+    await group.getByRole("link", { name: "Open" }).click();
+    await expect(group.locator('[aria-current="true"]')).toHaveText("Open");
+    await expect(group.locator('[aria-current="true"]')).toHaveCount(1);
+    await expect(page.locator(".scheme h2")).toHaveText("Test open scheme");
+  });
+
+  test("choice chips in a form are single-select", async ({ page }) => {
+    await page.goto("/en/give");
+    const group = page.getByRole("group", { name: "How often?" });
+    await group.getByRole("button", { name: "Once" }).click();
+    await expect(group.locator('[aria-pressed="true"]')).toHaveText("Once");
     await expect(group.locator('[aria-pressed="true"]')).toHaveCount(1);
   });
 });
@@ -147,7 +147,7 @@ test("only the receipt prints, and all of it", async ({ page }) => {
 for (const old of [false, true]) {
   test(`the article answer is sent${old ? " by a browser that does not name the pressed button" : ""}`, async ({ page }) => {
     if (old) await page.addInitScript(() => { Object.defineProperty(SubmitEvent.prototype, "submitter", { get: () => undefined }); });
-    await page.goto("/en/knowledge/writing-a-project-report-a-bank-will-accept");
+    await page.goto("/en/knowledge/test-article");
     const sent = page.waitForRequest((r) => r.method() === "POST");
     await page.getByRole("button", { name: "Partly" }).click();
     const answers = (await sent).postData()!.match(/name="\w*answer"\s+(\w*)/g)!.map((part) => part.split(/\s+/)[1]);

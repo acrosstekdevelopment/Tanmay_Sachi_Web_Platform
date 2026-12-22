@@ -34,12 +34,12 @@ Result: **P** = pass, **F** = fail (say what in Notes), **-** = not checked.
 |---|---|---|---|---|---|---|
 | 1 | `/en` | | | | | |
 | 2 | `/en/work` | | | | | |
-| 3 | `/en/work/womens-economic-independence` | | | | | |
+| 3 | `/en/work/` and a published pillar | | | | | |
 | 4 | `/en/projects` | | | | | |
-| 5 | `/en/projects/featured` | | | | | |
+| 5 | `/en/projects/` and a published project | | | | | |
 | 6 | `/en/schemes` | | | | | |
 | 7 | `/en/knowledge` | | | | | |
-| 8 | `/en/knowledge/writing-a-project-report-a-bank-will-accept` | | | | | |
+| 8 | `/en/knowledge/` and a published article | | | | | |
 | 9 | `/en/partner` | | | | | |
 | 10 | `/en/accountability` | | | | | |
 | 11 | `/en/about` | | | | | |

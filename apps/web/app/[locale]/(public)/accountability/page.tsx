@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { staticMetadata } from "@/lib/page-metadata";
 import { FallbackNotice } from "@/components/shell/fallback-notice";
-import { Led, Shot } from "@/components/ui/primitives";
+import { Led } from "@/components/ui/primitives";
 import { SlotShot } from "@/components/ui/slot-shot";
 import { getCredentials, getDocuments, getOrganisation, getTeam, getUnproven, type Locale } from "@/lib/content";
 import type { Credential } from "@/lib/content/queries";
@@ -10,8 +10,7 @@ import { formatDate } from "@/lib/format/date";
 import { hasPublishedContent, textLang } from "@/lib/i18n/content";
 import { documentUrl } from "@/lib/supabase/public";
 
-// Ported verbatim from the Approved Design, page #p-accountability.
-// Published content replaces the mockup copy; the mockup copy stays wherever nothing is published.
+// Ported from the Approved Design, page #p-accountability. Only what is recorded or published shows.
 
 export const generateMetadata = staticMetadata("/accountability");
 
@@ -27,14 +26,25 @@ export default async function AccountabilityPage({ params }: { params: Promise<{
     getDocuments(locale),
     getUnproven(locale),
   ]);
-  // A granted credential shows its number and date; one not held shows its note, or a dash (commitment 5).
+  // A granted credential shows its number and date; one not held shows its note, if it has one (commitment 5).
   const held = (c: Credential) => {
     if (!c.is_granted) return c.public_note;
     const value = c.value ?? t("granted");
     return c.granted_at ? t("grantedOn", { value, date: formatDate(c.granted_at, locale) }) : value;
   };
   const lang = (text: string | null | undefined) => textLang(locale, text);
-  const cell = (text: string | null | undefined, fallback = "——") => <td className={text ? undefined : "ph"} lang={lang(text || fallback)}>{text || fallback}</td>;
+  const facts = ([
+    [t("registeredName"), org?.legal_name || "Tanmaysaachi Mahila Empower Foundation"],
+    [t("legalForm"), org?.legal_form || "Section 8 company"],
+    ["CIN", held(creds.cin)],
+    ["PAN", held(creds.pan)],
+    [t("registeredOffice"), org?.registered_address],
+    [t("darpanId"), held(creds.ngo_darpan)],
+    ["12AB", held(creds["12ab"])],
+    ["80G", held(creds["80g"])],
+    ["CSR-1", held(creds.csr1)],
+    ["FCRA", held(creds.fcra) || t("fcraNone")],
+  ] as [string, string | null | undefined][]).filter(([, text]) => text);
   const financial = documents.filter((d) => d.title && !["policy", "registration", "organisation_profile"].includes(d.kind));
   const policies = documents.filter((d) => d.title && d.kind === "policy");
   const fellBack =
@@ -77,68 +87,12 @@ export default async function AccountabilityPage({ params }: { params: Promise<{
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td>
-                  {t("registeredName")}
-                </td>
-                {cell(org?.legal_name, "Tanmaysaachi Mahila Empower Foundation")}
-              </tr>
-              <tr>
-                <td>
-                  {t("legalForm")}
-                </td>
-                {cell(org?.legal_form, "Section 8 company")}
-              </tr>
-              <tr>
-                <td>
-                  CIN
-                </td>
-                {cell(held(creds.cin))}
-              </tr>
-              <tr>
-                <td>
-                  PAN
-                </td>
-                {cell(held(creds.pan))}
-              </tr>
-              <tr>
-                <td>
-                  {t("registeredOffice")}
-                </td>
-                {cell(org?.registered_address)}
-              </tr>
-              <tr>
-                <td>
-                  {t("darpanId")}
-                </td>
-                {cell(held(creds.ngo_darpan))}
-              </tr>
-              <tr>
-                <td>
-                  12AB
-                </td>
-                {cell(held(creds["12ab"]))}
-              </tr>
-              <tr>
-                <td>
-                  80G
-                </td>
-                {cell(held(creds["80g"]))}
-              </tr>
-              <tr>
-                <td>
-                  CSR-1
-                </td>
-                {cell(held(creds.csr1))}
-              </tr>
-              <tr>
-                <td>
-                  FCRA
-                </td>
-                <td lang={lang(held(creds.fcra))}>
-                  {held(creds.fcra) || t("fcraNone")}
-                </td>
-              </tr>
+              {facts.map(([label, text]) => (
+                <tr key={label}>
+                  <td>{label}</td>
+                  <td lang={lang(text)}>{text}</td>
+                </tr>
+              ))}
             </tbody>
           </table>
           <p className="small" style={{ marginTop: "14px" }}>
@@ -146,20 +100,20 @@ export default async function AccountabilityPage({ params }: { params: Promise<{
           </p>
         </div>
       </section>
-      <section className="alt">
-        <div className="wrap">
-          <Led>{t("governance")}</Led>
-          <div className="two lean" style={{ alignItems: "end", marginBottom: "24px" }}>
-            <h2 className="h-lg" style={{ maxWidth: "20ch" }}>
-              {t("governanceTitle")}
-            </h2>
-            <p className="lede">
-              {t("governanceLede")}
-            </p>
-          </div>
-          <div className="four" lang={team.length ? undefined : "en"}>
-            {team.length ? (
-              team.map((m) => (
+      {team.length > 0 && (
+        <section className="alt">
+          <div className="wrap">
+            <Led>{t("governance")}</Led>
+            <div className="two lean" style={{ alignItems: "end", marginBottom: "24px" }}>
+              <h2 className="h-lg" style={{ maxWidth: "20ch" }}>
+                {t("governanceTitle")}
+              </h2>
+              <p className="lede">
+                {t("governanceLede")}
+              </p>
+            </div>
+            <div className="four">
+              {team.map((m) => (
                 <div key={m.id}>
                   {m.photo && <SlotShot image={m.photo} style={{ minHeight: "150px" }} />}
                   <h3 className="h-sm" style={{ marginTop: "12px" }}>
@@ -175,127 +129,68 @@ export default async function AccountabilityPage({ params }: { params: Promise<{
                     </p>
                   )}
                 </div>
-              ))
-            ) : (
-              [0, 1, 2, 3].map((i) => (
-                <div key={i}>
-                  <Shot style={{ minHeight: "150px" }}>
-                    <p>
-                      Board portrait
-                      {/* cms: person.photo */}
-                    </p>
-                  </Shot>
-                  <h3 className="h-sm ph" style={{ marginTop: "12px" }}>
-                    Name
-                  </h3>
-                  <p className="small ph">
-                    Designation · one-line credential
-                  </p>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+      {(financial.length > 0 || policies.length > 0) && (
+        <section>
+          <div className="wrap">
+            <div className="two">
+              {financial.length > 0 && (
+                <div>
+                  <Led heading>{t("financial")}</Led>
+                  <ul>
+                    {financial.map((d) => (
+                      <li key={d.id} className="small" style={rowStyle}>
+                        <a href={documentUrl(d.file_path)} lang={lang(d.title)}>{d.title}</a>
+                        {d.period ? ` · ${d.period}` : ""} (PDF)
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              ))
-            )}
-          </div>
-        </div>
-      </section>
-      <section>
-        <div className="wrap">
-          <div className="two">
-            <div>
-              <Led heading>{t("financial")}</Led>
-              <ul lang={financial.length ? undefined : "en"}>
-                {financial.length ? (
-                  financial.map((d) => (
-                    <li key={d.id} className="small" style={rowStyle}>
-                      <a href={documentUrl(d.file_path)} lang={lang(d.title)}>{d.title}</a>
-                      {d.period ? ` · ${d.period}` : ""} (PDF)
-                    </li>
-                  ))
-                ) : (
-                  <>
-                    <li className="small ph" style={rowStyle}>
-                      Annual report — awaiting upload
-                      {/* cms: report[annual] */}
-                    </li>
-                    <li className="small ph" style={rowStyle}>
-                      Audited financial statements — awaiting upload
-                    </li>
-                    <li className="small ph" style={rowStyle}>
-                      Project utilisation statements — awaiting upload
-                    </li>
-                    <li className="small ph" style={rowStyle}>
-                      Income tax filings — awaiting upload
-                    </li>
-                  </>
-                )}
-              </ul>
-            </div>
-            <div>
-              <Led heading>{t("policies")}</Led>
-              <ul lang={policies.length ? undefined : "en"}>
-                {policies.length ? (
-                  policies.map((d) => (
-                    <li key={d.id} className="small" style={rowStyle}>
-                      <a href={documentUrl(d.file_path)} lang={lang(d.title)}>{d.title}</a> (PDF)
-                    </li>
-                  ))
-                ) : (
-                  <>
-                    <li className="small ph" style={rowStyle}>
-                      Child safeguarding policy
-                    </li>
-                    <li className="small ph" style={rowStyle}>
-                      POSH policy
-                    </li>
-                    <li className="small ph" style={rowStyle}>
-                      Finance and procurement policy
-                    </li>
-                    <li className="small ph" style={rowStyle}>
-                      Conflict of interest policy
-                    </li>
-                    <li className="small ph" style={rowStyle}>
-                      Whistleblower policy
-                    </li>
-                    <li className="small ph" style={rowStyle}>
-                      Privacy notice and grievance redressal
-                    </li>
-                  </>
-                )}
-              </ul>
+              )}
+              {policies.length > 0 && (
+                <div>
+                  <Led heading>{t("policies")}</Led>
+                  <ul>
+                    {policies.map((d) => (
+                      <li key={d.id} className="small" style={rowStyle}>
+                        <a href={documentUrl(d.file_path)} lang={lang(d.title)}>{d.title}</a> (PDF)
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
           </div>
-        </div>
-      </section>
-      <section className="alt">
-        <div className="wrap">
-          <div style={{ maxWidth: "66ch" }}>
-            <Led>{t("unproven")}</Led>
-            <h2 className="h-lg">
-              {t("unprovenTitle")}
-            </h2>
-            <p className="body" style={{ marginTop: "18px" }}>
-              {t("unprovenBody")}
-            </p>
-            <ul style={{ marginTop: "20px" }} lang={unproven.length ? undefined : "en"}>
-              {unproven.length ? (
-                unproven.map((u) => (
+        </section>
+      )}
+      {unproven.length > 0 && (
+        <section className="alt">
+          <div className="wrap">
+            <div style={{ maxWidth: "66ch" }}>
+              <Led>{t("unproven")}</Led>
+              <h2 className="h-lg">
+                {t("unprovenTitle")}
+              </h2>
+              <p className="body" style={{ marginTop: "18px" }}>
+                {t("unprovenBody")}
+              </p>
+              <ul style={{ marginTop: "20px" }}>
+                {unproven.map((u) => (
                   <li key={u.id} className="small" style={{ padding: "12px 0", borderBottom: "1px solid var(--rule)" }}>
                     <span lang={lang(u.claim)}>{u.claim}</span>
                     {u.why && <> · <span lang={lang(u.why)}>{u.why}</span></>}
                     {u.expected_by && ` · ${t("expectedBy", { date: formatDate(u.expected_by, locale) })}`}
                   </li>
-                ))
-              ) : (
-                [0, 1, 2].map((i) => (
-                  <li key={i} className="small ph" style={{ padding: "12px 0", borderBottom: "1px solid var(--rule)" }}>
-                    Claim · what evidence would settle it · when we expect to have it
-                    {/* cms: unproven[] */}
-                  </li>
-                ))
-              )}
-            </ul>
+                ))}
+              </ul>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
     </>
   );
 }

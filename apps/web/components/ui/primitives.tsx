@@ -142,10 +142,7 @@ export function Sheet({ className, style, children }: Base) {
   );
 }
 
-/**
- * `.shot` — image slot. Until the media library exists it shows the art
- * direction note from the Approved Design, exactly as the mockup does.
- */
+/** `.shot` — image slot. */
 export function Shot({ className, style, children }: Base) {
   return (
     <figure className={cx("shot", className)} style={style}>

@@ -22,7 +22,7 @@ const PRELOAD_FONTS = [
 const indexable = isIndexable(process.env.ROBOTS_MODE);
 
 // The text browser components read. Everything else stays on the server, or each page would carry all of it.
-const BROWSER_TEXT = ["Alerts", "AskPage", "Callback", "Contact", "Designations", "EnquiryTypes", "Feedback", "Frequencies", "Give", "Language", "Newsletter", "ServerError", "Shell", "States"];
+const BROWSER_TEXT = ["Alerts", "Callback", "Contact", "Designations", "EnquiryTypes", "Feedback", "Frequencies", "Give", "Language", "Newsletter", "ServerError", "Shell", "States"];
 
 type Props = { children: React.ReactNode; params: Promise<{ locale: string }> };
 

@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 // What search engines and chat apps read from a page (TDD §10.6).
-for (const path of ["/en", "/en/about", "/en/knowledge/writing-a-project-report-a-bank-will-accept"]) {
+for (const path of ["/en", "/en/about", "/en/knowledge/test-article"]) {
   test(`${path} names itself, its share image loads, and its structured data parses`, async ({ page, request }) => {
     await page.goto(path);
     const meta = (selector: string, attribute = "content") => page.locator(selector).getAttribute(attribute);

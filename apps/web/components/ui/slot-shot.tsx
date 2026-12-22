@@ -3,10 +3,10 @@ import type { SlotImage } from "@/lib/content";
 import { supabaseConfig } from "@/lib/supabase/public";
 import { Shot } from "./primitives";
 
-/** A design photo slot: the published image when there is one (GAP 1), else the mockup's placeholder (children). Server only. */
-export function SlotShot({ image, children, style, ...rest }: ComponentProps<typeof Shot> & { image?: SlotImage }) {
+/** A design photo slot: the published image (GAP 1), or nothing without one. Server only. */
+export function SlotShot({ image, style, ...rest }: Omit<ComponentProps<typeof Shot>, "children"> & { image?: SlotImage }) {
   const base = supabaseConfig()?.url;
-  if (!image || !base) return <Shot style={style} {...rest}>{children}</Shot>;
+  if (!image || !base) return null;
   const widths = Object.keys(image.variants).map(Number).sort((a, b) => a - b);
   const src = (w: number) => `${base}/storage/v1/object/public/media-public/${image.variants[w]}`;
   return (

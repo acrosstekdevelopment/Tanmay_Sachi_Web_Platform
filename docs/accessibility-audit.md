@@ -38,7 +38,7 @@
 | 1.3.5 Identify input purpose | AA | Met after a fix | Name, email, phone and address carry autofill hints; the address hint is now one that a one-line field may use |
 | 1.4.1 Use of colour | A | **Open** | The current tab of the phone tab bar, and some links inside text, differ by colour alone or not at all. See "What is open" |
 | 1.4.2 Audio control | A | Does not apply | No sound |
-| 1.4.3 Contrast (minimum) | AA | **Open** | Text measured at 4.66:1 or more, and example text in fields is now 4.66:1 or more. The large impact figures on the home page are 1.59:1. The faint placeholders for missing content are pale on purpose and go when the content is in |
+| 1.4.3 Contrast (minimum) | AA | **Open** | Text measured at 4.66:1 or more, and example text in fields is now 4.66:1 or more. The large impact figures on the home page are 1.59:1. |
 | 1.4.4 Resize text | AA | Met | 200 % zoom loses nothing |
 | 1.4.5 Images of text | AA | Met | Only the logo and the share pictures contain text |
 | 1.4.10 Reflow | AA | Met after a fix | At 320 px a long scheme name no longer cuts a pillar page, and receipt details stay on the screen. On a phone a wide admin table scrolls sideways under the page header |
@@ -54,7 +54,7 @@
 | 2.4.1 Bypass blocks | A | Met after a fix | The skip link now moves the keyboard in Firefox too; the admin has one |
 | 2.4.2 Page titled | A | Met | Every address has its own title in its language |
 | 2.4.3 Focus order | A | Met after a fix | The phone menu keeps the focus in WebKit; a link to another page starts at that page; forms, email links, the analytics question and the admin sign-in no longer drop the focus |
-| 2.4.4 Link purpose (in context) | A | Met after a fix | "Details" and "Official page" now name their scheme for screen readers. The sample schemes still have links that go nowhere: see "What is open" |
+| 2.4.4 Link purpose (in context) | A | Met after a fix | "Details" and "Official page" now name their scheme for screen readers. |
 | 2.4.5 Multiple ways | AA | Met | Menu, footer, search and sitemap |
 | 2.4.6 Headings and labels | AA | Met | Headings and labels describe their section or field |
 | 2.4.7 Focus visible | AA | Met | A 2 px ring on every control. The analytics question no longer covers the focused control in Chromium and Firefox; in WebKit it can cover the lower edge of a field until it is answered |
@@ -94,10 +94,9 @@ These change what visitors see or need words that the Foundation approves:
 2. **Phone tab bar** (1.4.1): mark the current tab with more than colour, such as a line or heavier text.
 3. **Links that look like the text around them** (1.4.1), and the faint underline of the coral links: underline them clearly.
 4. **Contact and other public forms** (3.3.2): say which fields are required, and that the contact form needs an email or a phone number.
-5. **Links that go nowhere:** "Official page" on the sample schemes. They go once a scheme is published.
-6. **The number of results after filtering** projects and articles is not announced. It needs approved wording. Those filters never leave an empty list.
-7. **The public accessibility statement** gives 20 December as the date of the last check and leaves out the open points above. The Foundation approves that text.
-8. **Share pictures** carry the organisation's name as their description, not the title drawn in them. This matters only on sites that show the picture.
+5. **The number of results after filtering** projects and articles is not announced. It needs approved wording. Those filters never leave an empty list.
+6. **The public accessibility statement** gives 20 December as the date of the last check and leaves out the open points above. The Foundation approves that text.
+7. **Share pictures** carry the organisation's name as their description, not the title drawn in them. This matters only on sites that show the picture.
 
 ## What still needs a person
 

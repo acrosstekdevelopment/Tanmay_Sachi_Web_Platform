@@ -43,8 +43,8 @@ It should not open without the legal pages, real content and step 8.7.
 | 1.1 **[OWNER]** Written go-ahead for the launch, with a date and a quiet hour. A page opened while the new version takes over may need a reload. After final delivery, using the site in live operation counts as acceptance (agreement, clause 9.8), so agree in writing first what is still open | Owner | It is in the log | Say no before part 4 |
 | 1.2 **[OWNER]** Agree beforehand that the launcher may roll back the code at once if something breaks, and report afterwards | Owner | It is in the log | — |
 | 1.3 Approve the wordings and page designs listed as waiting: the texts above, and the scheme, 404, error, search and gallery pages | Owner | It is in the log | Change the text, deploy again |
-| 1.4 Read the privacy and refund policies against what the site does. The site asks for no PAN. Receipts have no cancellation link. The privacy text does not name Google Analytics or the email service. The privacy text promises that volunteer applications go after a year, which happens only once 11.8 is done. It prints the CIN and the NGO Darpan ID, while Accountability shows a dash until they are loaded (8.1) | Owner | A corrected text, or a written "keep it" | Publish another text |
-| 1.5 Decide the sample content that publishing does not remove (step 8.7) | Owner and launcher | It is in the log | — |
+| 1.4 Read the privacy and refund policies against what the site does. The site asks for no PAN. Receipts have no cancellation link. The privacy text does not name Google Analytics or the email service. The privacy text promises that volunteer applications go after a year, which happens only once 11.8 is done. It prints the CIN and the NGO Darpan ID, while Accountability leaves them out until they are loaded (8.1) | Owner | A corrected text, or a written "keep it" | Publish another text |
+| 1.5 Say yes to removing the sample content (step 8.7), after reading what each page then shows (table in part 8) | Owner and launcher | It is in the log | — |
 | 1.6 Confirm the four figures on the home page: women supported, people trained, districts, projects completed | Owner | It is in the log | — |
 
 ## 2. Accounts and bills
@@ -112,7 +112,7 @@ Not used by any code today: `NEXT_PUBLIC_ADMIN_URL`, `DATABASE_URL`, `DATABASE_U
 | 6.3 Set up the [nightly copy](operations.md#nightly-copy), then the [email alerts](operations.md#be-told-by-email). The alerts look at `/api/health`, which the old site does not have | Google Cloud project owner, in Cloud Shell | `BACKUP_DONE` and `MONITOR_DONE` | Delete the schedule and the job. Delete the alerts in Monitoring |
 | 6.4 Step 11 of the one-step list: look for rows that need a person | Launcher | No rows, or each one is dealt with | — |
 
-The address is public from this moment, with sample text until part 8 is finished. Keep the time between them short.
+The address is public from this moment, with empty pages until part 8 is finished. Keep the time between them short.
 
 ## 7. Sign-in and staff
 
@@ -134,37 +134,36 @@ Live holds only what the content file of 4.7 brought. Nothing else on the test s
 | 8.3 **Site pages**: About, privacy, refund, terms, donation policy, grievance, in both languages, with the approved text only | Administrator | No page says "This page is awaiting the Foundation's text." | **Withdraw** |
 | 8.4 **Documents**: the four policies, the reports, and the one-page profile for partners (kind **Organisation profile**). Look for personal details in each PDF first. A PDF can be opened by anyone who has its address, even before you publish it | Administrator | Every link on Accountability and Partner opens | Untick **Show on the site**. The file itself stays until someone deletes it in Storage |
 | 8.5 **Media**: each picture with a real consent record: who, how, when, for what, which form. The five fixed places also need an **Art direction** note. For a child, the parent or guardian. A signature picture needs the signatory's consent too | Administrator | The picture shows on its page, and **Consent** says "Held" | **Unpublish**, or **Withdraw consent** |
-| 8.6 At least one real, checked **scheme** with Women's relevance "Women only" or "Women given priority", one **article**, one **project** with a budget and a giving tier (its page leaves out what you leave empty), one **question** with an answer | Administrator | The sample lists are gone (below) | **Withdraw** |
-| 8.7 **Remove the sample content that publishing does not remove** (second table below). It is a change to the code: make it in part 3, or it needs another deploy | Launcher, after 1.5 | The check below finds nothing | Revert the change |
+| 8.6 At least one real, checked **scheme** with Women's relevance "Women only" or "Women given priority", one **article**, one **project** with a budget and a giving tier (its page leaves out what you leave empty), one **question** with an answer | Administrator | They are on Schemes, Knowledge base, Projects, Give and Ask | **Withdraw** |
+| 8.7 **Remove the sample content.** Merging the branch `feat/pre-samples` does it: merge it in part 3, or it needs another deploy. All of it goes, whatever is published (below) | Launcher, after 1.5 | The check below finds nothing | Revert the change |
 | 8.8 Delete the test enquiry of 6.2, and only that one. Never copy test records to live | Administrator | **Enquiries** holds real people only | — |
 
-**Goes away once something real is published**
+**With the change of 8.7, no page shows sample content.** A part without published content is left out:
 
-| Sample | Replaced by |
-|---|---|
-| Schemes and home: "142 entries live", "Last sync today, 06:00 IST", schemes "verified 28 Aug 2026" | One scheme as in 8.6 |
-| Knowledge base articles | One article |
-| "Project name" on Projects and home, and the sample giving amounts | One project with a giving tier |
-| "Name" and "Role" on About and Accountability | The team |
-| "Named person · designation" on Contact | The organisation record |
-| Lines with "awaiting upload" and "Claim · what evidence…" on Accountability | Documents and **Unproven claims** |
-| The questions on the Ask page | One published question |
-| Descriptions where a picture belongs, on Gallery | One published picture |
-| The same on About and on a pillar's page | The About text, and that pillar. Without a picture they then show none |
-| The same on Home (at the top, and "where we work") and Our work | A published picture with an **Art direction** note for that place |
+| Page | What a visitor sees until something real is published | What fills it |
+|---|---|---|
+| Home | The introduction, how we work, the ways to partner, accountability. The answer box is gone for good: it gave every question the same sample answer | Schemes, pillars, a featured project, articles, and one verified figure |
+| About | **Only the heading** | The About text, the values, the team |
+| Projects | **Only the heading and introduction** | One project |
+| Knowledge base | The heading, the search and "Ask a question" | One article |
+| Our work | Everything except the list of pillars | The pillars |
+| Schemes | "No scheme entries are published yet", and the form for alerts | One scheme as in 8.6 |
+| Accountability | The registered name, the legal form and the FCRA line | Registrations, the team, documents, **Unproven claims** |
+| Partner | The offer, without the CSR registrations and without numbers | Registrations and the organisation record |
+| Give | The form, with a free amount only | A project with a giving tier |
+| Contact, Ask, Gallery | The form; the search; "No photographs are published yet." | The organisation record, a question, a picture |
+| Privacy, refund, terms and the other site pages | "This page is awaiting the Foundation's text." | The approved text (8.3) |
 
-**Stays, whatever is published**
+- `/projects/featured` and `/knowledge/writing-a-project-report-a-bank-will-accept` answer "not found". So does
+  `/work/womens-economic-independence` until a published pillar has exactly that address; until then the footer and the phone
+  menu do not link to it.
+- "How this page stays current" on Schemes is gone: it described a nightly job that does not run.
+- A registration number that is not recorded is left out. It no longer shows as a dash, on any page.
 
-| Sample | Where it is in the code |
-|---|---|
-| Home, "Tell us what you need": every question gets the same sample answer, with schemes "Verified 28 Aug 2026" | `components/ask/ask-panel.tsx` and the home page |
-| `/projects/featured` and `/knowledge/writing-a-project-report-a-bank-will-accept` stay open as sample pages, and search engines may list them | the two `[slug]` pages |
-| `/work/womens-economic-independence`, unless a published pillar has exactly that address. The footer and the phone menu link to it | `work/[slug]/page.tsx` |
-| Schemes, "How this page stays current": says that a nightly job reads myScheme, MSME, Startup India, NITI Aayog and state portals. Only PIB can be read today | `messages/en.json` and `hi.json`, `SchemesPage` |
-
-**Check:** on each public page, in both languages, search the page source for `28 Aug`, `Project name`, `——`, `awaiting`,
-`class="ph"` and ` ph"` (the mark of most sample text in the code), and for the samples without that mark: `hotograph —`,
-`a bank will accept` and `Enrolment, attendance`. Anything found is either sample text or a gap to explain.
+**Check:** on each public page, in both languages, search the page source for `28 Aug`, `Project name`, `——`,
+`class="ph"`, ` ph"`, `hotograph —`, `a bank will accept` and `Enrolment, attendance`. None may be there, unless real content
+uses the words. `awaiting` may be there: in the notice of 8.3, as "Awaiting verified figure" on Home, and in the number of schemes
+awaiting review. The browser tests make the same check (`apps/web/tests/e2e/launch.spec.ts`).
 
 ## 9. Email, gifts, messages and analytics
 
